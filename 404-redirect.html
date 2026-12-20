@@ -1,0 +1,10 @@
+<!-- FTC Radar web app: paste this inside <head> of the website's 404.html (once). Sends /ftc-radar-web-test/... addresses back to the app. -->
+<script>
+  (function () {
+    var l = location;
+    if (l.pathname.indexOf('/ftc-radar-web-test/') === 0) {
+      var path = l.pathname.slice('/ftc-radar-web-test/'.length);
+      l.replace(l.origin + '/ftc-radar-web-test/?/' + path.replace(/&/g, '~and~') + (l.search ? '&q=' + encodeURIComponent(l.search.slice(1)) : '') + l.hash);
+    }
+  })();
+</script>
